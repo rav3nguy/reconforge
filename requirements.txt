@@ -1,0 +1,9 @@
+# ReconForge runtime dependencies.
+# The CLI, port scanner, and all pure helpers use only the Python standard
+# library; these three packages cover HTTP, config parsing, and (optionally) DNS.
+
+httpx>=0.27,<1.0     # async HTTP client for crt.sh, fingerprinting, endpoints
+PyYAML>=6.0,<7.0     # parse the optional config.yaml
+
+# Development / testing only (safe to skip for normal use):
+pytest>=8.0          # test runner (the suite also works with unittest)

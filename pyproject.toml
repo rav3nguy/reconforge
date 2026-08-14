@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconforge"
+version = "0.1.0"
+description = "Passive-first reconnaissance toolkit for authorized security assessments."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["reconnaissance", "security", "osint", "pentest", "recon", "authorized"]
+authors = [{ name = "ReconForge contributors" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "httpx>=0.27,<1.0",
+    "PyYAML>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+reconforge = "recon.cli:main"
+
+[tool.setuptools]
+packages = ["recon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

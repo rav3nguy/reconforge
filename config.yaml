@@ -1,0 +1,29 @@
+# ReconForge configuration
+# ------------------------------------------------------------------------------
+# Every key here is OPTIONAL. Anything you omit falls back to the built-in
+# defaults defined in recon/config.py, and any value here can still be overridden
+# by a command-line flag. Precedence:  built-in defaults  <  this file  <  CLI flags
+#
+# Load it with:  reconforge scan example.com --authorized --config config.yaml
+
+# --- Port scanning ---
+connect_timeout: 2.0      # seconds to wait for each TCP handshake
+port_concurrency: 200     # max simultaneous port connections
+
+# --- HTTP (fingerprint + endpoints) ---
+http_timeout: 6.0         # seconds to wait for an HTTP response
+http_concurrency: 20      # max simultaneous HTTP requests
+rate_limit: 5.0           # endpoint-discovery requests per second (be polite)
+verify_tls: false         # verify TLS certs? off by default (recon hits odd certs)
+max_redirects: 5          # redirects to follow when fingerprinting
+
+# A clear, honest User-Agent. Announcing the tool is part of scanning politely.
+user_agent: "ReconForge/0.1 (+https://github.com/rav3nguy/reconforge; authorized-recon)"
+
+# --- DNS / subdomains ---
+dns_timeout: 3.0          # seconds per DNS resolution
+dns_concurrency: 50       # max simultaneous DNS lookups
+crtsh_timeout: 20.0       # seconds to wait for the crt.sh API
+
+# --- Safety cap ---
+max_hosts: 25             # never deep-scan more than this many discovered hosts
